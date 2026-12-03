@@ -1,24 +1,7 @@
 <?php
 declare(strict_types=1);
 
-session_start([
-    'cookie_httponly' => true,
-    'cookie_samesite' => 'Lax',
-    'cookie_secure' => filter_var(getenv('APP_ENV') === 'production', FILTER_VALIDATE_BOOLEAN),
-]);
-
 $root = dirname(__DIR__);
-require_once $root . '/core/Response.php';
-require_once $root . '/core/Request.php';
-require_once $root . '/core/Database.php';
-require_once $root . '/core/Auth.php';
-require_once $root . '/core/Validator.php';
-require_once $root . '/core/Router.php';
-
-use App\Core\Response;
-use App\Core\Request;
-use App\Core\Router;
-
 $envFile = $root . '/.env';
 if (is_file($envFile)) {
     foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
@@ -29,6 +12,23 @@ if (is_file($envFile)) {
         if ($key !== '' && getenv($key) === false) putenv("$key=$value");
     }
 }
+
+session_start([
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'cookie_secure' => filter_var(getenv('APP_ENV') === 'production', FILTER_VALIDATE_BOOLEAN),
+]);
+
+require_once $root . '/core/Response.php';
+require_once $root . '/core/Request.php';
+require_once $root . '/core/Database.php';
+require_once $root . '/core/Auth.php';
+require_once $root . '/core/Validator.php';
+require_once $root . '/core/Router.php';
+
+use App\Core\Response;
+use App\Core\Request;
+use App\Core\Router;
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = array_filter([

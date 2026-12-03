@@ -29,9 +29,9 @@ export function getGlobalSettings() {
 export async function getLiveCategories() {
     try {
         const data = await apiRequest('/api/categories');
-        return Array.isArray(data.items) && data.items.length ? data.items : getGlobalCategories();
+        return Array.isArray(data.items) ? data.items : [];
     } catch {
-        return getGlobalCategories();
+        return [];
     }
 }
 

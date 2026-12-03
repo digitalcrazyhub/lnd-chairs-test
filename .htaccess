@@ -9,11 +9,6 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP_HOST} ^lndchairs\.com$ [NC]
 RewriteRule ^ https://lndchairs.com%{REQUEST_URI} [R=301,L]
 
-# Trailing slashes
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_URI} /(.+)/$
-RewriteRule ^ %1 [R=301,L]
-
 # Private backend, environment, database and configuration files
 RewriteRule ^backend(?:/|$) - [R=404,L]
 RewriteRule (^|/)\.env($|/) - [R=404,L]
@@ -75,7 +70,22 @@ RewriteRule ^admin/orders/?$ admin/orders.html [END]
 RewriteRule ^admin/orders/([^/]+)/?$ admin/order-detail.html?order=$1 [QSA,END]
 RewriteRule ^admin/customers/?$ admin/customers.html [END]
 RewriteRule ^admin/categories/?$ admin/categories.html [END]
+RewriteRule ^admin/subcategories/?$ admin/subcategories.html [END]
+RewriteRule ^admin/brands/?$ admin/brands.html [END]
+RewriteRule ^admin/attributes/?$ admin/attributes.html [END]
+RewriteRule ^admin/variations/?$ admin/variations.html [END]
 RewriteRule ^admin/inventory/?$ admin/inventory.html [END]
+RewriteRule ^admin/wholesale-enquiries/?$ admin/wholesale-enquiries.html [END]
+RewriteRule ^admin/quotations/?$ admin/quotations.html [END]
+RewriteRule ^admin/quotations/([^/]+)/?$ admin/quotation-detail.html?quote=$1 [QSA,END]
+RewriteRule ^admin/coupons/?$ admin/coupons.html [END]
+RewriteRule ^admin/payments/?$ admin/payments.html [END]
+RewriteRule ^admin/shipping/?$ admin/shipping.html [END]
+RewriteRule ^admin/returns/?$ admin/returns.html [END]
+RewriteRule ^admin/banners/?$ admin/banners.html [END]
+RewriteRule ^admin/reviews/?$ admin/reviews.html [END]
+RewriteRule ^admin/users/?$ admin/users.html [END]
+RewriteRule ^admin/imports/?$ admin/imports.html [END]
 RewriteRule ^admin/reports/?$ admin/reports.html [END]
 RewriteRule ^admin/settings/?$ admin/settings.html [END]
 
@@ -84,5 +94,5 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} \.html($|\?)
 RewriteRule ^(.*)$ $1 [END]
 
-ErrorDocument 404 /404.html
-ErrorDocument 500 /500.html
+ErrorDocument 404 404.html
+ErrorDocument 500 500.html
