@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Chair Hydraulic Base and Castor Detail">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <circle cx="200" cy="215" r="120" fill="#FFFFFF" stroke="#E2E6ED" stroke-width="2"/>
+  <rect x="184" y="106" width="32" height="104" rx="6" fill="#061A3A"/>
+  <rect x="174" y="92" width="52" height="22" rx="6" fill="#171C26"/>
+  <path d="M200 198l-98 54 14 18 84-42 84 42 14-18-98-54z" fill="#687385"/>
+  <path d="M200 198v82" stroke="#061A3A" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="106" cy="264" r="14" fill="#171C26"/>
+  <circle cx="200" cy="288" r="14" fill="#171C26"/>
+  <circle cx="294" cy="264" r="14" fill="#171C26"/>
+  <circle cx="200" cy="288" r="5" fill="#008000"/>
+  <rect x="28" y="28" width="166" height="28" rx="14" fill="#FFFFFF" stroke="#E2E6ED"/>
+  <text x="111" y="46" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#061A3A">HEAVY-DUTY BASE &amp; LIFT</text>
+</svg>

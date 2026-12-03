@@ -1,0 +1,35 @@
+# Backups
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# Keep the backend's checked-in database setup files
+!/backend/database/schema.sql
+!/backend/database/seeders.sql
+
+# Uploaded Media (keep directory structure only)
+uploads/products/*
+!uploads/products/.gitkeep
+uploads/categories/*
+!uploads/categories/.gitkeep
+uploads/banners/*
+!uploads/banners/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Backend runtime configuration
+/backend/.env

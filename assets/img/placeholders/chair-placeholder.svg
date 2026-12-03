@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440" role="img" aria-label="Chair placeholder image">
+  <rect width="400" height="440" fill="#F5F6F8"/>
+  <g fill="none" stroke="#061A3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <path d="M138 106c0-18 14-30 62-30s62 12 62 30v126H138V106z"/>
+    <path d="M114 176h24v64h-24z"/>
+    <path d="M262 176h24v64h-24z"/>
+    <rect x="122" y="232" width="156" height="28" rx="10" fill="#061A3A" fill-opacity="0.08"/>
+    <path d="M200 260v64"/>
+    <path d="M200 324l-74 36"/>
+    <path d="M200 324l74 36"/>
+    <path d="M200 324v44"/>
+    <circle cx="126" cy="364" r="7"/>
+    <circle cx="200" cy="372" r="7"/>
+    <circle cx="274" cy="364" r="7"/>
+  </g>
+</svg>

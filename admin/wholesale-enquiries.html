@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-base" content="..">
+    <title>Wholesale Enquiries — LND Chairs Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global-admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell" data-admin-shell>
+        <div data-global-admin-sidebar></div>
+
+        <div class="admin-main">
+            <div data-global-admin-topbar></div>
+
+            <main class="admin-content" id="admin-main-content">
+                                    <div class="admin-mobile-crumbs">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="../admin/dashboard.html" class="breadcrumb__link">Admin</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Wholesale Enquiries</span>
+                            </li>
+            </ol>
+</nav>
+                    </div>
+                
+                <div class="admin-page-head">
+    <div class="admin-page-head__copy">
+        <h1 class="heading-editorial">Wholesale Enquiries</h1>
+                    <p class="text-muted">Incoming bulk seating enquiries from web RFQ forms and WhatsApp desk.</p>
+            </div>
+            <div class="admin-page-head__actions"><button type="button" class="btn btn--primary btn--sm" data-modal-open="admin-resource-modal" data-resource-reset="1"><svg class="lucide-icon lucide-plus" data-lucide="plus" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>Log Enquiry</span></button></div>
+    </div>
+
+<div data-admin-form-feedback aria-live="polite">
+        </div>
+
+<div class="panel stack-md">
+    <div class="admin-filter-bar">
+        <div class="admin-filter-bar__controls">
+            <div class="admin-search-wrap">
+                <span class="admin-search-wrap__icon" aria-hidden="true"><svg class="lucide-icon lucide-search" data-lucide="search" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <label for="res-tbl-search" class="sr-only">Filter rows</label>
+                <input id="res-tbl-search" type="search" class="form-input admin-search-wrap__input" placeholder="Search Wholesale Enquiries..." data-admin-table-filter>
+            </div>
+                            <div class="admin-pill-nav" role="navigation" aria-label="Status filter">
+                                                                                        <a
+                            href="../admin/wholesale-enquiries.html"
+                            class="admin-filter-pill is-active"
+                        >All Enquiries</a>
+                                                                    <a
+                            href="../admin/wholesale-enquiries.html?status=new"
+                            class="admin-filter-pill"
+                        >New</a>
+                                                                    <a
+                            href="../admin/wholesale-enquiries.html?status=quoted"
+                            class="admin-filter-pill"
+                        >Quoted</a>
+                                                                    <a
+                            href="../admin/wholesale-enquiries.html?status=converted"
+                            class="admin-filter-pill"
+                        >Converted</a>
+                                    </div>
+                    </div>
+        <div class="admin-filter-bar__meta">
+            <span class="badge badge--navy">4 Records</span>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="data-table" data-admin-filterable-table>
+            <thead>
+                <tr>
+                                            <th>Enquiry #</th>
+                                            <th>Contact / Organization</th>
+                                            <th>Category</th>
+                                            <th>Qty</th>
+                                            <th>District</th>
+                                            <th>Status</th>
+                                        <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            ENQ-2026-089                                                                    </td>
+                                                                                                                            <td>
+                                                                            Sri Sai Engineering College                                                                    </td>
+                                                                                                                            <td>
+                                                                            Training Room Chairs                                                                    </td>
+                                                                                                                            <td>
+                                                                            120                                                                    </td>
+                                                                                                                            <td>
+                                                                            Kanchipuram                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--navy">New</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                                                                                                                                                        <a href="../admin/quotation-detail.html?quote=LND-RFQ-2026-042" class="btn btn--outline btn--sm" >View Quote</a>
+                                                                                                                                                        </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            ENQ-2026-088                                                                    </td>
+                                                                                                                            <td>
+                                                                            Kovai Care Hospital                                                                    </td>
+                                                                                                                            <td>
+                                                                            Airport Waiting Chairs                                                                    </td>
+                                                                                                                            <td>
+                                                                            18 benches                                                                    </td>
+                                                                                                                            <td>
+                                                                            Coimbatore                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--blue">Quoted</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                                                                                                                                                        <a href="../admin/quotation-detail.html?quote=LND-RFQ-2026-041" class="btn btn--outline btn--sm" >View Quote</a>
+                                                                                                                                                        </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            ENQ-2026-087                                                                    </td>
+                                                                                                                            <td>
+                                                                            TechNova Workspace                                                                    </td>
+                                                                                                                            <td>
+                                                                            Staff Office Chairs                                                                    </td>
+                                                                                                                            <td>
+                                                                            45                                                                    </td>
+                                                                                                                            <td>
+                                                                            Chennai                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--navy">Reviewing</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                                                                                                                                                        <a href="../admin/quotation-detail.html?quote=LND-RFQ-2026-039" class="btn btn--outline btn--sm" >View Quote</a>
+                                                                                                                                                        </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            ENQ-2026-086                                                                    </td>
+                                                                                                                            <td>
+                                                                            Madurai Spice Food Court                                                                    </td>
+                                                                                                                            <td>
+                                                                            Cafeteria &amp; Dining Chairs                                                                    </td>
+                                                                                                                            <td>
+                                                                            60                                                                    </td>
+                                                                                                                            <td>
+                                                                            Madurai                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Converted</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                                                                                                                                                        <a href="../admin/quotations.html" class="btn btn--outline btn--sm" >Manage</a>
+                                                                                                                                                        </div>
+                            </td>
+                        </tr>
+                                                </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="modal-backdrop" id="admin-resource-modal" role="dialog" aria-modal="true" aria-labelledby="admin-resource-modal-title" aria-hidden="true">
+    <div class="modal">
+        <div class="modal__header">
+            <h3 class="modal__title" id="admin-resource-modal-title">Wholesale Enquiries — Editor</h3>
+            <button type="button" class="btn btn--ghost btn--icon" data-modal-close aria-label="Close dialog"><svg class="lucide-icon lucide-x" data-lucide="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="modal__body">
+            <form class="stack-sm" data-admin-modal-form novalidate><div data-admin-modal-feedback aria-live="polite"></div><div class="form-field"><label class="form-label" for="res-f-0">Contact Name / Company</label><input id="res-f-0" type="text" class="form-input" placeholder="Enter Contact Name / Company..." required></div><div class="form-field"><label class="form-label" for="res-f-1">Mobile / WhatsApp</label><input id="res-f-1" type="text" class="form-input" placeholder="Enter Mobile / WhatsApp..." required></div><div class="form-field"><label class="form-label" for="res-f-2">Requested Qty</label><input id="res-f-2" type="text" class="form-input" placeholder="Enter Requested Qty..." required></div><div class="form-field"><label class="form-label" for="res-f-3">Assigned Status</label><input id="res-f-3" type="text" class="form-input" placeholder="Enter Assigned Status..." required></div><button type="submit" class="btn btn--primary btn--block">Validate &amp; Save Preview</button></form>        </div>
+            </div>
+</div>
+            </main>
+        </div>
+    </div>
+
+    <div data-global-admin-chrome></div>
+
+    <script type="module" src="../assets/js/components/ui.js"></script>
+    <script type="module" src="../assets/js/admin/admin.js"></script>
+</body>
+</html>

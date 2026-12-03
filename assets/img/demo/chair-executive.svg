@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Executive Office Chair">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <ellipse cx="200" cy="368" rx="92" ry="12" fill="#061A3A" opacity="0.1"/>
+  <path d="M138 66c0-20 18-32 62-32s62 12 62 32l8 148H130l8-148z" fill="#061A3A"/>
+  <path d="M150 76c0-12 14-20 50-20s50 8 50 20l5 126H145l5-126z" fill="#0C2957"/>
+  <rect x="148" y="48" width="104" height="32" rx="14" fill="#171C26"/>
+  <path d="M112 168h22v70h-22a8 8 0 0 1-8-8v-54a8 8 0 0 1 8-8z" fill="#171C26"/>
+  <path d="M266 168h22a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8h-22v-70z" fill="#171C26"/>
+  <rect x="124" y="218" width="152" height="32" rx="12" fill="#061A3A"/>
+  <rect x="190" y="250" width="20" height="72" rx="4" fill="#687385"/>
+  <path d="M200 318l-84 36h18l66-24 66 24h18l-84-36z" fill="#061A3A"/>
+  <rect x="194" y="318" width="12" height="40" rx="4" fill="#061A3A"/>
+  <circle cx="122" cy="360" r="9" fill="#171C26"/>
+  <circle cx="200" cy="366" r="9" fill="#171C26"/>
+  <circle cx="278" cy="360" r="9" fill="#171C26"/>
+</svg>

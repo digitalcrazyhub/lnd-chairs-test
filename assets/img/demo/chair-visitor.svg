@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Visitor and Conference Chair">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <ellipse cx="200" cy="364" rx="84" ry="10" fill="#061A3A" opacity="0.1"/>
+  <rect x="136" y="88" width="128" height="118" rx="18" fill="#061A3A"/>
+  <rect x="148" y="100" width="104" height="94" rx="12" fill="#1010B8" opacity="0.32"/>
+  <rect x="128" y="220" width="144" height="26" rx="10" fill="#171C26"/>
+  <path d="M126 176h14v180h132V246" fill="none" stroke="#687385" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M274 176h-14v180" fill="none" stroke="#687385" stroke-width="10" stroke-linecap="round"/>
+  <rect x="114" y="168" width="32" height="12" rx="6" fill="#171C26"/>
+  <rect x="254" y="168" width="32" height="12" rx="6" fill="#171C26"/>
+</svg>

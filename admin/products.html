@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-base" content="..">
+    <title>Products — LND Chairs Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global-admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell" data-admin-shell>
+        <div data-global-admin-sidebar></div>
+
+        <div class="admin-main">
+            <div data-global-admin-topbar></div>
+
+            <main class="admin-content" id="admin-main-content">
+                                    <div class="admin-mobile-crumbs">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="../admin/dashboard.html" class="breadcrumb__link">Admin</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Products</span>
+                            </li>
+            </ol>
+</nav>
+                    </div>
+                
+                <div class="admin-page-head">
+    <div class="admin-page-head__copy">
+        <h1 class="heading-editorial">Products Catalogue</h1>
+                    <p class="text-muted">Manage retail &amp; wholesale chair models, SKUs, pricing, stock, and variations.</p>
+            </div>
+            <div class="admin-page-head__actions"><a href="../admin/imports.html" class="btn btn--secondary btn--sm"><svg class="lucide-icon lucide-upload-cloud" data-lucide="upload-cloud" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg> <span>Bulk CSV Import</span></a><a href="../admin/product-form.html" class="btn btn--primary btn--sm"><svg class="lucide-icon lucide-plus" data-lucide="plus" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>Add Product</span></a></div>
+    </div>
+
+<div data-admin-form-feedback aria-live="polite">
+        </div>
+
+<div class="panel stack-md">
+    <form action="../admin/products.html" method="GET" class="admin-filter-bar">
+        <div class="admin-filter-bar__controls">
+            <div class="admin-search-wrap">
+                <span class="admin-search-wrap__icon" aria-hidden="true"><svg class="lucide-icon lucide-search" data-lucide="search" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <label for="prod-tbl-search" class="sr-only">Filter products</label>
+                <input id="prod-tbl-search" name="q" type="search" class="form-input admin-search-wrap__input" value="" placeholder="Search SKU or product name..." data-admin-table-filter>
+            </div>
+            <div class="select-wrap">
+                <select name="category" class="form-select" aria-label="Filter by category" data-admin-category-filter>
+                    <option value="">All Categories</option>
+                                            <option value="Executive Office Chairs">Executive Office Chairs</option>
+                                            <option value="Staff Office Chairs">Staff Office Chairs</option>
+                                            <option value="Ergonomic Work Chairs">Ergonomic Work Chairs</option>
+                                            <option value="High-Back Chairs">High-Back Chairs</option>
+                                            <option value="Customer Waiting Chairs">Customer Waiting Chairs</option>
+                                            <option value="Visitor &amp; Guest Chairs">Visitor &amp; Guest Chairs</option>
+                                            <option value="Reception Area Chairs">Reception Area Chairs</option>
+                                            <option value="Conference Room Chairs">Conference Room Chairs</option>
+                                            <option value="Training Room Chairs">Training Room Chairs</option>
+                                            <option value="Cafeteria &amp; Dining Chairs">Cafeteria &amp; Dining Chairs</option>
+                                            <option value="Gaming Office Chairs">Gaming Office Chairs</option>
+                                            <option value="Airport Waiting Chairs">Airport Waiting Chairs</option>
+                                    </select>
+            </div>
+            <div class="select-wrap">
+                <select name="status" class="form-select" aria-label="Filter by status">
+                    <option value="">All Statuses</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                    <option value="archived">Archived</option>
+                </select>
+            </div>
+            <div class="select-wrap">
+                <select name="sort" class="form-select" aria-label="Sort products">
+                    <option value="newest" selected>Sort: Newest</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="stock_asc">Stock: Lowest First</option>
+                    <option value="name_asc">Name: A to Z</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn--outline btn--sm"><svg class="lucide-icon lucide-filter" data-lucide="filter" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> <span>Apply</span></button>
+        </div>
+        <div class="admin-filter-bar__meta">
+            <span class="badge badge--navy">12 Models</span>
+        </div>
+    </form>
+
+    <!-- Bulk Actions Toolbar -->
+    <form action="../admin/products/bulk.html" method="POST" id="admin-bulk-products-form" class="admin-bulk-bar is-hidden" data-bulk-bar>
+                <div class="admin-bulk-bar__count"><strong data-bulk-count>0</strong> product(s) selected</div>
+        <div class="admin-btn-group">
+            <select name="bulk_action" class="form-select" aria-label="Bulk product action" required>
+                <option value="">Choose bulk action...</option>
+                <option value="published">Publish Selected</option>
+                <option value="draft">Move to Draft</option>
+                <option value="archived">Archive Selected</option>
+            </select>
+            <button type="submit" class="btn btn--navy btn--sm">Apply Action</button>
+        </div>
+    </form>
+
+    <div class="table-scroll">
+        <table class="data-table" data-admin-filterable-table>
+            <thead>
+                <tr>
+                    <th class="admin-col-check">
+                        <input type="checkbox" aria-label="Select all products" data-bulk-select-all>
+                    </th>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Retail / B2B</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                            <tr data-filter-row data-category="Executive Office Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="1" aria-label="Select Sovereign High-Back Leatherette Executive Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-executive.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Sovereign High-Back Leatherette Executive Chair</strong>
+                                        <div class="form-hint">LND Executive &bull; 3 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-EX-101</td>
+                            <td>Executive Office Chairs</td>
+                            <td>
+                                <strong>₹11,490</strong>
+                                <div class="form-hint">B2B: ₹9,800</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">18 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=1" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=sovereign-leatherette-executive-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/1/delete.html" method="POST" data-confirm-message="Archive chair model 'Sovereign High-Back Leatherette Executive Chair' (LND-EX-101)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Ergonomic Work Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="2" aria-label="Select PosturePro Adjustable Lumbar Ergonomic Work Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-ergonomic.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>PosturePro Adjustable Lumbar Ergonomic Work Chair</strong>
+                                        <div class="form-hint">LND Ergonomic &bull; 3 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-ER-204</td>
+                            <td>Ergonomic Work Chairs</td>
+                            <td>
+                                <strong>₹7,490</strong>
+                                <div class="form-hint">B2B: ₹6,450</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">42 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=2" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=posturepro-lumbar-ergonomic-mesh-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/2/delete.html" method="POST" data-confirm-message="Archive chair model 'PosturePro Adjustable Lumbar Ergonomic Work Chair' (LND-ER-204)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Staff Office Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="3" aria-label="Select Matrix Mid-Back Breathable Staff Office Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-staff.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Matrix Mid-Back Breathable Staff Office Chair</strong>
+                                        <div class="form-hint">LND Ergonomic &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-ST-118</td>
+                            <td>Staff Office Chairs</td>
+                            <td>
+                                <strong>₹4,290</strong>
+                                <div class="form-hint">B2B: ₹3,650</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">65 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=3" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=matrix-mid-back-staff-office-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/3/delete.html" method="POST" data-confirm-message="Archive chair model 'Matrix Mid-Back Breathable Staff Office Chair' (LND-ST-118)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="High-Back Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="4" aria-label="Select Monarch Dual-Cushion High-Back Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-highback.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Monarch Dual-Cushion High-Back Chair</strong>
+                                        <div class="form-hint">LND Executive &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-HB-142</td>
+                            <td>High-Back Chairs</td>
+                            <td>
+                                <strong>₹9,650</strong>
+                                <div class="form-hint">B2B: ₹8,300</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">14 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=4" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=monarch-padded-high-back-director-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/4/delete.html" method="POST" data-confirm-message="Archive chair model 'Monarch Dual-Cushion High-Back Chair' (LND-HB-142)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Airport Waiting Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="5" aria-label="Select Terminal 3-Seater Steel Beam Airport Waiting Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-waiting.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Terminal 3-Seater Steel Beam Airport Waiting Chair</strong>
+                                        <div class="form-hint">LND Commercial &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-AW-301</td>
+                            <td>Airport Waiting Chairs</td>
+                            <td>
+                                <strong>₹14,800</strong>
+                                <div class="form-hint">B2B: ₹12,900</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">22 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=5" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=terminal-3-seater-airport-waiting-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/5/delete.html" method="POST" data-confirm-message="Archive chair model 'Terminal 3-Seater Steel Beam Airport Waiting Chair' (LND-AW-301)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Visitor &amp; Guest Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="6" aria-label="Select Verona Chrome Sled-Base Visitor &amp; Guest Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-visitor.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Verona Chrome Sled-Base Visitor &amp; Guest Chair</strong>
+                                        <div class="form-hint">LND Classic &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-VG-210</td>
+                            <td>Visitor &amp; Guest Chairs</td>
+                            <td>
+                                <strong>₹3,790</strong>
+                                <div class="form-hint">B2B: ₹3,200</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">30 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=6" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=verona-chrome-sled-visitor-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/6/delete.html" method="POST" data-confirm-message="Archive chair model 'Verona Chrome Sled-Base Visitor &amp; Guest Chair' (LND-VG-210)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Cafeteria &amp; Dining Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="7" aria-label="Select Bistro Stackable Moulded Cafeteria &amp; Dining Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-dining.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Bistro Stackable Moulded Cafeteria &amp; Dining Chair</strong>
+                                        <div class="form-hint">LND Commercial &bull; 3 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-CF-405</td>
+                            <td>Cafeteria &amp; Dining Chairs</td>
+                            <td>
+                                <strong>₹2,150</strong>
+                                <div class="form-hint">B2B: ₹1,790</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">120 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=7" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=bistro-moulded-cafeteria-dining-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/7/delete.html" method="POST" data-confirm-message="Archive chair model 'Bistro Stackable Moulded Cafeteria &amp; Dining Chair' (LND-CF-405)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Gaming Office Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="8" aria-label="Select Apex 160° Reclining Ergonomic Gaming Office Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-gaming.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Apex 160° Reclining Ergonomic Gaming Office Chair</strong>
+                                        <div class="form-hint">LND Ergonomic &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-GM-502</td>
+                            <td>Gaming Office Chairs</td>
+                            <td>
+                                <strong>₹13,490</strong>
+                                <div class="form-hint">B2B: ₹11,800</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--red">Low (3)</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=8" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=apex-reclining-gaming-office-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/8/delete.html" method="POST" data-confirm-message="Archive chair model 'Apex 160° Reclining Ergonomic Gaming Office Chair' (LND-GM-502)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Training Room Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="9" aria-label="Select Scholar Fold-Pad Training Room Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-training.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Scholar Fold-Pad Training Room Chair</strong>
+                                        <div class="form-hint">LND Commercial &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-TR-315</td>
+                            <td>Training Room Chairs</td>
+                            <td>
+                                <strong>₹3,950</strong>
+                                <div class="form-hint">B2B: ₹3,350</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">40 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=9" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=scholar-writing-pad-training-room-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/9/delete.html" method="POST" data-confirm-message="Archive chair model 'Scholar Fold-Pad Training Room Chair' (LND-TR-315)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Conference Room Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="10" aria-label="Select Summit Ribbed Mid-Back Conference Room Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-conference.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Summit Ribbed Mid-Back Conference Room Chair</strong>
+                                        <div class="form-hint">LND Executive &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-CN-188</td>
+                            <td>Conference Room Chairs</td>
+                            <td>
+                                <strong>₹8,450</strong>
+                                <div class="form-hint">B2B: ₹7,250</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">16 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=10" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=summit-mid-back-conference-room-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/10/delete.html" method="POST" data-confirm-message="Archive chair model 'Summit Ribbed Mid-Back Conference Room Chair' (LND-CN-188)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Customer Waiting Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="11" aria-label="Select CareLine 3-Seater Cushioned Customer Waiting Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-waiting.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>CareLine 3-Seater Cushioned Customer Waiting Chair</strong>
+                                        <div class="form-hint">LND Commercial &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-CW-308</td>
+                            <td>Customer Waiting Chairs</td>
+                            <td>
+                                <strong>₹13,200</strong>
+                                <div class="form-hint">B2B: ₹11,500</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">9 units</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=11" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=clinic-3-seater-cushioned-waiting-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/11/delete.html" method="POST" data-confirm-message="Archive chair model 'CareLine 3-Seater Cushioned Customer Waiting Chair' (LND-CW-308)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row data-category="Reception Area Chairs">
+                            <td class="admin-col-check">
+                                <input type="checkbox" form="admin-bulk-products-form" name="product_ids[]" value="12" aria-label="Select Atrium Upholstered Reception Area Chair" data-bulk-row-check>
+                            </td>
+                            <td>
+                                <div class="table-item-cell">
+                                    <img src="../assets/img/products/prod-reception.webp" alt="" class="table-thumb" width="44" height="44">
+                                    <div>
+                                        <strong>Atrium Upholstered Reception Area Chair</strong>
+                                        <div class="form-hint">LND Classic &bull; 2 variant(s)</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-mono">LND-RC-225</td>
+                            <td>Reception Area Chairs</td>
+                            <td>
+                                <strong>₹5,890</strong>
+                                <div class="form-hint">B2B: ₹4,950</div>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--red">Out of Stock</span>
+                            </td>
+                            <td>
+                                                                <span class="badge badge--green">Published</span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="../admin/product-form.html?id=12" class="btn btn--outline btn--sm" title="Edit product"><svg class="lucide-icon lucide-edit-3" data-lucide="edit-3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> <span>Edit</span></a>
+                                    <a href="../product-detail.html?slug=welcome-lounge-reception-area-chair" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" title="Preview on storefront"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <form action="../admin/products/12/delete.html" method="POST" data-confirm-message="Archive chair model 'Atrium Upholstered Reception Area Chair' (LND-RC-225)?">
+                                                                                <button type="submit" class="btn btn--ghost btn--sm admin-text-danger" title="Archive product"><svg class="lucide-icon lucide-trash-2" data-lucide="trash-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                                </tbody>
+        </table>
+    </div>
+
+    </div>
+            </main>
+        </div>
+    </div>
+
+    <div data-global-admin-chrome></div>
+
+    <script type="module" src="../assets/js/components/ui.js"></script>
+    <script type="module" src="../assets/js/admin/admin.js"></script>
+</body>
+</html>

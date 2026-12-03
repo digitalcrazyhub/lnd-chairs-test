@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-base" content="..">
+    <title>Add / Edit Product — LND Chairs Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global-admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell" data-admin-shell>
+        <div data-global-admin-sidebar></div>
+
+        <div class="admin-main">
+            <div data-global-admin-topbar></div>
+
+            <main class="admin-content" id="admin-main-content">
+                                    <div class="admin-mobile-crumbs">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="../admin/dashboard.html" class="breadcrumb__link">Admin</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <a href="../admin/products.html" class="breadcrumb__link">Products</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Product Editor</span>
+                            </li>
+            </ol>
+</nav>
+                    </div>
+                
+                <div class="admin-page-head">
+    <div class="admin-page-head__copy">
+        <h1 class="heading-editorial">Add New Chair Product</h1>
+                    <p class="text-muted">Structured 9-step chair catalogue editor synced to MySQL inventory, pricing, variations, and SEO.</p>
+            </div>
+            <div class="admin-page-head__actions"><a href="../admin/products.html" class="btn btn--outline btn--sm"><svg class="lucide-icon lucide-arrow-left" data-lucide="arrow-left" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span>Back to Products</span></a></div>
+    </div>
+
+<div data-admin-form-feedback aria-live="polite">
+        </div>
+
+<form
+    action="../admin/products.html"
+    method="POST"
+    enctype="multipart/form-data"
+    class="admin-form-grid"
+    data-admin-product-form
+    novalidate
+>
+        <input type="hidden" name="_payment_controls" value="1">
+    <!-- LEFT MAIN COLUMN -->
+    <div class="stack-lg">
+        <!-- 1. General Information -->
+        <section class="panel stack-md">
+            <div class="admin-card-head">
+                <h2><span class="admin-step-num">1</span> General Information</h2>
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="prod-name">Product Title <span class="form-label__required">*</span></label>
+                <input
+                    id="prod-name"
+                    name="name"
+                    type="text"
+                    class="form-input"
+                    value=""
+                    placeholder="e.g. PosturePro Adjustable Lumbar Ergonomic Chair"
+                    required
+                    data-slug-source
+                >
+            </div>
+
+            <div class="grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="prod-slug">URL Slug <span class="form-label__required">*</span></label>
+                    <input
+                        id="prod-slug"
+                        name="slug"
+                        type="text"
+                        class="form-input text-mono"
+                        value=""
+                        placeholder="posturepro-lumbar-ergonomic-chair"
+                        data-slug-target
+                    >
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-sku">Base SKU <span class="form-label__required">*</span></label>
+                    <input
+                        id="prod-sku"
+                        name="sku"
+                        type="text"
+                        class="form-input text-mono"
+                        value=""
+                        placeholder="LND-ER-204"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="prod-desc">Product Description</label>
+                <div class="editor-toolbar" role="toolbar" aria-label="Description formatting">
+                    <button type="button" class="btn btn--outline btn--sm" data-editor-insert="**Bold Feature**"><strong>B</strong></button>
+                    <button type="button" class="btn btn--outline btn--sm" data-editor-insert="_Highlight_"><em>I</em></button>
+                    <button type="button" class="btn btn--outline btn--sm" data-editor-insert="\n- Ergonomic lumbar curve\n- Class-4 gas lift">&bull; Spec List</button>
+                    <button type="button" class="btn btn--outline btn--sm" data-editor-insert="\nWarranty: 24 Months by ANG Enterprises">+ Warranty Note</button>
+                </div>
+                <textarea
+                    id="prod-desc"
+                    name="description"
+                    class="form-textarea"
+                    rows="5"
+                    placeholder="Write chair ergonomics, upholstery, frame gauge, and recommended workspace uses..."
+                    data-editor-target
+                ></textarea>
+            </div>
+        </section>
+
+        <!-- 2. Product Images -->
+        <section class="panel stack-md">
+            <div class="admin-card-head">
+                <h2><span class="admin-step-num">2</span> Product Images</h2>
+                <span class="form-hint">WebP / JPEG / PNG (&le; 5 MB)</span>
+            </div>
+
+            <label class="upload-dropzone" for="prod-images-input" data-upload-dropzone data-upload-endpoint="../admin/api/uploads/image.html">
+                <span class="upload-dropzone__icon" aria-hidden="true"><svg class="lucide-icon lucide-upload-cloud" data-lucide="upload-cloud" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></span>
+                <strong>Click or drag chair photos here</strong>
+                <div class="form-hint">Supports multiple gallery angles with primary image ordering.</div>
+                <input id="prod-images-input" name="images[]" type="file" multiple accept="image/*" class="sr-only" data-upload-input>
+            </label>
+
+            <div class="upload-preview-grid" data-upload-preview-grid>
+                                                                </div>
+        </section>
+
+        <!-- 4. Pricing -->
+        <section class="panel stack-md">
+            <div class="admin-card-head">
+                <h2><span class="admin-step-num">4</span> Pricing &amp; GST</h2>
+            </div>
+            <div class="grid-3">
+                <div class="form-field">
+                    <label class="form-label" for="prod-mrp">Regular Price (MRP ₹)</label>
+                    <input id="prod-mrp" name="regular_price" type="number" min="0" class="form-input" value="" placeholder="9200">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-price">Selling Price (₹) <span class="form-label__required">*</span></label>
+                    <input id="prod-price" name="selling_price" type="number" min="0" class="form-input" value="" placeholder="7490" required>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-wholesale">Wholesale Price (₹)</label>
+                    <input id="prod-wholesale" name="wholesale_price" type="number" min="0" class="form-input" value="" placeholder="6450">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-field">
+                    <label class="form-label" for="prod-moq">Wholesale MOQ</label>
+                    <input id="prod-moq" name="wholesale_min_qty" type="number" min="1" class="form-input" value="10">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-hsn">HSN Code</label>
+                    <input id="prod-hsn" name="hsn_code" type="text" class="form-input text-mono" value="94013000">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-gst">GST Rate (%)</label>
+                    <div class="select-wrap">
+                        <select id="prod-gst" name="gst_rate" class="form-select">
+                            <option value="18" selected>18% GST</option>
+                            <option value="12">12% GST</option>
+                            <option value="28">28% GST</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Inventory -->
+        <section class="panel stack-md">
+            <div class="admin-card-head">
+                <h2><span class="admin-step-num">5</span> Inventory Control</h2>
+            </div>
+            <div class="grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="prod-stock">Stock Quantity (Base Units)</label>
+                    <input id="prod-stock" name="stock_qty" type="number" min="0" class="form-input" value="25">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-warranty">Warranty (Months)</label>
+                    <input id="prod-warranty" name="warranty_months" type="number" min="0" class="form-input" value="12">
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Attributes & Variations -->
+        <section class="panel stack-md">
+            <div class="admin-card-head">
+                <div>
+                    <h2><span class="admin-step-num">6</span> Attributes &amp; Variations</h2>
+                    <p class="text-muted">Select chair finishes/models and generate per-SKU rows.</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" data-generate-variants>Generate Variations</button>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-field">
+                    <span class="form-label">Colours</span>
+                    <div class="component-demo-row">
+                        <label class="form-check"><input type="checkbox" value="Deep Navy" checked data-attr-color> Deep Navy</label>
+                        <label class="form-check"><input type="checkbox" value="Jet Black" checked data-attr-color> Jet Black</label>
+                        <label class="form-check"><input type="checkbox" value="Forest Green" data-attr-color> Forest Green</label>
+                        <label class="form-check"><input type="checkbox" value="Slate Grey" data-attr-color> Slate Grey</label>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <span class="form-label">Model / Backrest Variants</span>
+                    <div class="component-demo-row">
+                        <label class="form-check"><input type="checkbox" value="With Headrest" checked data-attr-model> With Headrest</label>
+                        <label class="form-check"><input type="checkbox" value="Mid-Back" data-attr-model> Mid-Back</label>
+                        <label class="form-check"><input type="checkbox" value="Chrome Base" data-attr-model> Chrome Base</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Variant SKU</th>
+                            <th>Combination</th>
+                            <th>Price (₹)</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody data-variant-matrix-body>
+                                                    <tr>
+                                <td><input name="variant_skus[]" type="text" class="form-input text-mono" aria-label="Variant SKU" value="LND-NEW-001-NVY"></td>
+                                <td><input name="variant_labels[]" type="hidden" value="Deep Navy / With Headrest">Deep Navy / With Headrest</td>
+                                <td><input name="variant_prices[]" type="number" class="form-input" aria-label="Variant Selling Price (INR)" value="7490"></td>
+                                <td><input name="variant_stocks[]" type="number" class="form-input" aria-label="Variant Stock Quantity" value="20"></td>
+                                <td><button type="button" class="btn btn--ghost btn--sm" data-remove-variant aria-label="Remove variant"><svg class="lucide-icon lucide-x" data-lucide="x" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7. Shipping Information -->
+        <section class="panel stack-md">
+            <div class="admin-card-head">
+                <h2><span class="admin-step-num">7</span> Shipping Information</h2>
+                <span class="badge badge--navy">Madhavaram Hub (Chennai)</span>
+            </div>
+            <div class="grid-3">
+                <div class="form-field">
+                    <label class="form-label" for="prod-ship-wt">Dispatch Weight</label>
+                    <input id="prod-ship-wt" name="ship_weight" type="text" class="form-input" value="14.5 kg" placeholder="e.g. 14.5 kg">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-ship-dim">Carton Dimensions</label>
+                    <input id="prod-ship-dim" name="ship_dimensions" type="text" class="form-input" value="65 x 62 x 34 cm" placeholder="65 x 62 x 34 cm">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="prod-ship-sla">Dispatch SLA</label>
+                    <input id="prod-ship-sla" name="ship_dispatch_sla" type="text" class="form-input" value="24–48 hrs across Tamil Nadu">
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. SEO Settings -->
+        <section class="panel stack-md">
+            <div class="admin-card-head">
+                <h2><span class="admin-step-num">8</span> SEO Settings</h2>
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="prod-meta-title">Meta Title</label>
+                <input
+                    id="prod-meta-title"
+                    name="meta_title"
+                    type="text"
+                    maxlength="70"
+                    class="form-input"
+                    value=""
+                    placeholder="Buy Ergonomic Chairs in Tamil Nadu | LND Chairs"
+                >
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="prod-meta-desc">Meta Description</label>
+                <textarea
+                    id="prod-meta-desc"
+                    name="meta_description"
+                    maxlength="160"
+                    class="form-textarea"
+                    rows="3"
+                    placeholder="Shop durable, stylish chairs from ANG Enterprises with retail & bulk delivery across Tamil Nadu."
+                ></textarea>
+            </div>
+        </section>
+    </div>
+
+    <!-- RIGHT ORGANIZATION COLUMN -->
+    <aside class="stack-md">
+        <!-- 9. Publication Status -->
+        <section class="panel stack-md">
+            <h2><span class="admin-step-num">9</span> Publication Status</h2>
+                        <div class="form-field">
+                <label class="form-label" for="prod-status">Visibility</label>
+                <div class="select-wrap">
+                    <select id="prod-status" name="status" class="form-select">
+                        <option value="published">Published (Live on Storefront)</option>
+                        <option value="draft" selected>Draft (Hidden)</option>
+                        <option value="archived">Archived</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block btn--lg">
+                <svg class="lucide-icon lucide-check" data-lucide="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>                <span>Save Product</span>
+            </button>
+        </section>
+
+        <!-- Available Payment Methods -->
+        <section class="panel stack-md">
+            <h2>Available Payment Methods</h2>
+            <p class="form-help">Choose which payment methods are enabled for this product. Category restrictions are intersected dynamically.</p>
+                        <label class="form-check" for="prod-allow-razorpay">
+                <input id="prod-allow-razorpay" name="allow_razorpay" type="checkbox" value="1" checked>
+                <span>Razorpay</span>
+            </label>
+            <label class="form-check" for="prod-allow-cod">
+                <input id="prod-allow-cod" name="allow_cod" type="checkbox" value="1" checked>
+                <span>Cash on Delivery (COD)</span>
+            </label>
+                    </section>
+
+        <!-- 3. Category & Brand -->
+        <section class="panel stack-md">
+            <h2><span class="admin-step-num">3</span> Category &amp; Brand</h2>
+            <div class="form-field">
+                <label class="form-label" for="prod-cat">Category <span class="form-label__required">*</span></label>
+                <div class="select-wrap">
+                    <select id="prod-cat" name="category_slug" class="form-select" required>
+                        <option value="">Select Category&hellip;</option>
+                                                    <option value="executive-office-chairs">
+                                Executive Office Chairs                            </option>
+                                                    <option value="staff-office-chairs">
+                                Staff Office Chairs                            </option>
+                                                    <option value="ergonomic-work-chairs">
+                                Ergonomic Work Chairs                            </option>
+                                                    <option value="high-back-chairs">
+                                High-Back Chairs                            </option>
+                                                    <option value="customer-waiting-chairs">
+                                Customer Waiting Chairs                            </option>
+                                                    <option value="visitor-guest-chairs">
+                                Visitor &amp; Guest Chairs                            </option>
+                                                    <option value="reception-area-chairs">
+                                Reception Area Chairs                            </option>
+                                                    <option value="conference-room-chairs">
+                                Conference Room Chairs                            </option>
+                                                    <option value="training-room-chairs">
+                                Training Room Chairs                            </option>
+                                                    <option value="cafeteria-dining-chairs">
+                                Cafeteria &amp; Dining Chairs                            </option>
+                                                    <option value="gaming-office-chairs">
+                                Gaming Office Chairs                            </option>
+                                                    <option value="airport-waiting-chairs">
+                                Airport Waiting Chairs                            </option>
+                                            </select>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="prod-subcat">Subcategory</label>
+                <div class="select-wrap">
+                    <select id="prod-subcat" name="subcategory_id" class="form-select">
+                        <option value="">Optional Subcategory&hellip;</option>
+                                            </select>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="prod-brand">Brand / Series</label>
+                <div class="select-wrap">
+                                        <select id="prod-brand" name="brand" class="form-select">
+                                                    <option value="LND Executive">LND Executive</option>
+                                                    <option value="LND Ergonomic">LND Ergonomic</option>
+                                                    <option value="LND Commercial">LND Commercial</option>
+                                                    <option value="LND Classic">LND Classic</option>
+                                            </select>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label class="form-label" for="prod-material">Primary Material</label>
+                <input id="prod-material" name="material" type="text" class="form-input" value="Breathable Mesh">
+            </div>
+        </section>
+    </aside>
+</form>
+            </main>
+        </div>
+    </div>
+
+    <div data-global-admin-chrome></div>
+
+    <script type="module" src="../assets/js/components/ui.js"></script>
+    <script type="module" src="../assets/js/admin/admin.js"></script>
+</body>
+</html>

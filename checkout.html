@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — LND Chairs</title>
+    <meta name="description" content="LND Chairs by ANG Enterprises — Durable, Stylish, Reliable chairs delivered across Tamil Nadu.">
+    <meta name="robots" content="index,follow">
+                <meta property="og:locale" content="en_IN">
+    <meta property="og:site_name" content="LND Chairs">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Checkout — LND Chairs">
+    <meta property="og:description" content="LND Chairs by ANG Enterprises — Durable, Stylish, Reliable chairs delivered across Tamil Nadu.">
+        <meta property="og:image" content="./assets/img/brand/logo.png">
+        <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Checkout — LND Chairs">
+    <meta name="twitter:description" content="LND Chairs by ANG Enterprises — Durable, Stylish, Reliable chairs delivered across Tamil Nadu.">
+    <meta name="twitter:image" content="./assets/img/brand/logo.png">
+    <meta name="app-base" content=".">
+    <link rel="icon" type="image/png" href="./assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/global-storefront.css">
+</head>
+<body>
+    <div data-global-storefront-header></div>
+
+    <main id="main-content">
+        
+        <section class="surface-band">
+    <div class="container stack-sm">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="./index.html" class="breadcrumb__link">Home</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <a href="./cart.html" class="breadcrumb__link">Shopping Cart</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Checkout</span>
+                            </li>
+            </ol>
+</nav>
+        <div>
+            <h1 class="heading-editorial">Checkout</h1>
+            <p class="text-muted">Complete customer details, Tamil Nadu delivery address, payment selection, and order confirmation in one place.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" data-checkout-root data-checkout-single="1">
+    <div class="container stack-md">
+        <div data-checkout-alert></div>
+
+        <form class="cart-page-layout" action="/api/checkout/place-order" method="POST" data-checkout-form data-checkout-single-form novalidate>
+                        <input type="hidden" name="idempotency_key" value="static-demo-idem">
+            <input type="hidden" name="customer_mode" value="guest" data-customer-mode-input>
+
+            <!-- LEFT COLUMN: A. Customer, B. Delivery Address, D. Payment Method -->
+            <div class="stack-lg">
+                <!-- SECTION A: CUSTOMER INFORMATION -->
+                <section class="panel stack-md" aria-labelledby="chk-sec-a">
+                    <div class="summary-line">
+                        <h2 id="chk-sec-a"><span class="checkout-sec-num">A</span> Customer Information</h2>
+                        <div data-checkout-auth-slot>
+                                                    <a href="./login.html?redirect=%2Fcheckout" class="btn btn--outline btn--sm">
+                                <svg class="lucide-icon lucide-user" data-lucide="user" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>                                <span>Sign In for Saved Addresses</span>
+                            </a>
+                        </div>
+                                            </div>
+
+                    <div class="grid-2">
+                        <div class="form-field">
+                            <label class="form-label" for="chk-name">Full Name <span class="form-label__required">*</span></label>
+                            <input id="chk-name" name="customer_name" type="text" class="form-input" value="" placeholder="e.g. Karthik Subramanian" data-rule="min2" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="chk-phone">Mobile Number (10 digits) <span class="form-label__required">*</span></label>
+                            <input id="chk-phone" name="customer_phone" type="tel" class="form-input" value="" placeholder="98401 23456" data-rule="phone_in" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" for="chk-email">Email Address (Order &amp; Invoice Copy) <span class="form-label__required">*</span></label>
+                        <input id="chk-email" name="customer_email" type="email" class="form-input" value="" placeholder="you@company.in" data-rule="email" required>
+                    </div>
+
+                    <label class="form-check">
+                        <input type="checkbox" name="need_gst_invoice" value="1" data-b2b-toggle-chk>
+                        <span>I need a B2B GST Tax Invoice (Optional Company Name &amp; GSTIN)</span>
+                    </label>
+
+                    <div class="grid-2 is-hidden" data-checkout-gst-fields>
+                        <div class="form-field">
+                            <label class="form-label" for="chk-company">Company / Organization Name</label>
+                            <input id="chk-company" name="company_name" type="text" class="form-input" value="" placeholder="ANG Enterprises / Acme Spaces">
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="chk-gstin">15-Character GSTIN</label>
+                            <input id="chk-gstin" name="buyer_gstin" type="text" maxlength="15" class="form-input" value="" placeholder="33AAACL1234F1Z5" data-rule="gstin_optional">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION B: DELIVERY ADDRESS & SHIPPING -->
+                <section class="panel stack-md" aria-labelledby="chk-sec-b">
+                    <h2 id="chk-sec-b"><span class="checkout-sec-num">B</span> Delivery Address &amp; Shipping</h2>
+
+                    <div class="stack-sm is-hidden" data-checkout-saved-addresses></div>
+                    <div class="alert alert--info is-hidden" role="status" data-address-edit-banner>
+                        <div class="alert__content" style="width:100%;">
+                            <strong class="alert__title">Editing Saved Address</strong>
+                            <span>Update any field below and click <strong>Save Address Changes</strong> to persist to your account.</span>
+                            <div class="component-demo-row" style="margin-top: var(--space-2);">
+                                <button type="button" class="btn btn--primary btn--sm" data-save-edited-address>Save Address Changes</button>
+                                <button type="button" class="btn btn--outline btn--sm" data-cancel-edit-address>Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-address-edit-feedback aria-live="polite"></div>
+
+                    <div class="grid-2">
+                        <div class="form-field">
+                            <label class="form-label" for="ship-name">Recipient Full Name <span class="form-label__required">*</span></label>
+                            <input id="ship-name" name="ship_name" type="text" class="form-input" value="" data-rule="min2" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="ship-phone">Delivery Phone (10 digits) <span class="form-label__required">*</span></label>
+                            <input id="ship-phone" name="ship_phone" type="tel" class="form-input" value="" data-rule="phone_in" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" for="ship-line1">Address Line 1 (Door No, Street, Area) <span class="form-label__required">*</span></label>
+                        <input id="ship-line1" name="ship_line1" type="text" class="form-input" value="" placeholder="No. 42, Industrial Estate Road, Anna Nagar" data-rule="min5" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" for="ship-line2">Address Line 2 / Landmark</label>
+                        <input id="ship-line2" name="ship_line2" type="text" class="form-input" value="" placeholder="Opposite Metro Pillar 112">
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="form-field">
+                            <label class="form-label" for="ship-city">City / Town <span class="form-label__required">*</span></label>
+                            <input id="ship-city" name="ship_city" type="text" class="form-input" value="Chennai" data-rule="min2" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="ship-district">District (Tamil Nadu) <span class="form-label__required">*</span></label>
+                            <div class="select-wrap">
+                                <select id="ship-district" name="ship_district" class="form-select" required>
+                                                                                                                <option value="Chennai" selected>Chennai</option>
+                                                                            <option value="Coimbatore">Coimbatore</option>
+                                                                            <option value="Madurai">Madurai</option>
+                                                                            <option value="Tiruchirappalli">Tiruchirappalli</option>
+                                                                            <option value="Salem">Salem</option>
+                                                                            <option value="Tirunelveli">Tirunelveli</option>
+                                                                            <option value="Erode">Erode</option>
+                                                                            <option value="Vellore">Vellore</option>
+                                                                            <option value="Thoothukudi">Thoothukudi</option>
+                                                                            <option value="Thanjavur">Thanjavur</option>
+                                                                            <option value="Dindigul">Dindigul</option>
+                                                                            <option value="Kanchipuram">Kanchipuram</option>
+                                                                            <option value="Chengalpattu">Chengalpattu</option>
+                                                                            <option value="Tiruvallur">Tiruvallur</option>
+                                                                            <option value="Tiruppur">Tiruppur</option>
+                                                                            <option value="Hosur / Krishnagiri">Hosur / Krishnagiri</option>
+                                                                            <option value="Nagercoil / Kanniyakumari">Nagercoil / Kanniyakumari</option>
+                                                                            <option value="Karur">Karur</option>
+                                                                            <option value="Cuddalore">Cuddalore</option>
+                                                                            <option value="Namakkal">Namakkal</option>
+                                                                    </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="ship-pincode">Tamil Nadu Pincode <span class="form-label__required">*</span></label>
+                            <input id="ship-pincode" name="ship_pincode" type="text" maxlength="6" pattern="6[0-4]\d{4}" class="form-input" value="600001" placeholder="600060" data-rule="pincode_tn" required data-checkout-pincode-input>
+                        </div>
+                    </div>
+
+                    
+                    <div class="dropdown__divider"></div>
+
+                    <div class="stack-sm">
+                        <span class="form-label">Delivery Speed &amp; Zone</span>
+                                                    <label class="choice-card">
+                                <input type="radio" name="shipping_method" value="standard_tn" checked data-shipping-radio>
+                                <span class="choice-card__content">
+                                    <span class="summary-line">
+                                        <strong>Standard Tamil Nadu Delivery</strong>
+                                        <strong>₹350</strong>
+                                    </span>
+                                    <span class="form-hint">3–6 business days across Tamil Nadu</span>
+                                </span>
+                            </label>
+                                                    <label class="choice-card">
+                                <input type="radio" name="shipping_method" value="express_chennai" data-shipping-radio>
+                                <span class="choice-card__content">
+                                    <span class="summary-line">
+                                        <strong>Express Chennai Metro Dispatch</strong>
+                                        <strong>₹550</strong>
+                                    </span>
+                                    <span class="form-hint">24–48 hours within Chennai &amp; suburbs</span>
+                                </span>
+                            </label>
+                                                    <label class="choice-card">
+                                <input type="radio" name="shipping_method" value="madhavaram_pickup" data-shipping-radio>
+                                <span class="choice-card__content">
+                                    <span class="summary-line">
+                                        <strong>Warehouse Self-Pickup (Madhavaram, Chennai)</strong>
+                                        <strong>Free</strong>
+                                    </span>
+                                    <span class="form-hint">Ready same/next business day at Plot No. 147</span>
+                                </span>
+                            </label>
+                                            </div>
+
+                    <label class="form-check">
+                        <input type="checkbox" name="billing_same_as_shipping" value="1" checked data-same-billing-toggle>
+                        <span>Billing address is the same as delivery address</span>
+                    </label>
+
+                    <div class="stack-md is-hidden" data-billing-address-fields>
+                        <h3>Billing Address</h3>
+                        <div class="grid-2">
+                            <div class="form-field">
+                                <label class="form-label" for="bill-name">Billing Name</label>
+                                <input id="bill-name" name="bill_name" type="text" class="form-input">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="bill-phone">Billing Phone</label>
+                                <input id="bill-phone" name="bill_phone" type="tel" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="bill-line1">Billing Street Address</label>
+                            <input id="bill-line1" name="bill_line1" type="text" class="form-input">
+                        </div>
+                        <div class="grid-3">
+                            <div class="form-field">
+                                <label class="form-label" for="bill-city">City</label>
+                                <input id="bill-city" name="bill_city" type="text" class="form-input">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="bill-district">District</label>
+                                <input id="bill-district" name="bill_district" type="text" class="form-input" value="Chennai">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="bill-pincode">Pincode</label>
+                                <input id="bill-pincode" name="bill_pincode" type="text" maxlength="6" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION D: PAYMENT METHOD -->
+                <section class="panel stack-md" aria-labelledby="chk-sec-d" data-checkout-payment-section>
+                    <h2 id="chk-sec-d"><span class="checkout-sec-num">D</span> Payment Method</h2>
+
+                    <div data-payment-restriction-box>
+                                            </div>
+
+                    <div class="stack-sm" data-payment-options-list>
+                                                    <label class="choice-card" data-payment-option-card="razorpay">
+                                <input type="radio" name="payment_method" value="razorpay" checked data-payment-radio>
+                                <span class="choice-card__content">
+                                    <strong>Pay Online via Razorpay</strong><br>
+                                    <span class="form-hint">UPI (GPay, PhonePe), Credit/Debit Cards, Netbanking</span>
+                                </span>
+                            </label>
+                        
+                                                    <label class="choice-card" data-payment-option-card="cod">
+                                <input type="radio" name="payment_method" value="cod" data-payment-radio>
+                                <span class="choice-card__content">
+                                    <strong>Cash on Delivery (COD)</strong><br>
+                                    <span class="form-hint">Pay cash on delivery across eligible Tamil Nadu pincodes</span>
+                                </span>
+                            </label>
+                                            </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: C. ORDER SUMMARY & E. PLACE ORDER -->
+            <aside class="stack-md cart-summary-sidebar">
+                <!-- SECTION C: ORDER SUMMARY -->
+                <section class="panel stack-md" aria-labelledby="chk-sec-c">
+                    <div class="summary-line">
+                        <h2 id="chk-sec-c"><span class="checkout-sec-num">C</span> Order Summary</h2>
+                        <a href="./cart.html" class="btn btn--ghost btn--sm">Edit Cart</a>
+                    </div>
+
+                    <div class="stack-sm" data-checkout-items-list>
+                                                    <div class="form-hint">Your cart is currently empty. Add chairs before placing an order.</div>
+                                            </div>
+
+                    <div class="dropdown__divider"></div>
+
+                    <div class="stack-sm">
+                        <div class="summary-line"><span>Subtotal</span><strong data-chk-subtotal>₹0</strong></div>
+                        <div class="summary-line"><span>Discount</span><span data-chk-discount>₹0</span></div>
+                        <div class="summary-line"><span>Shipping</span><span data-chk-shipping>₹0</span></div>
+                        <div class="summary-line"><span>Estimated GST (18%)</span><span data-chk-tax>₹0</span></div>
+                        <div class="dropdown__divider"></div>
+                        <div class="summary-line summary-line--total">
+                            <strong>Grand Total</strong>
+                            <strong data-chk-total>₹0</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION E: PLACE ORDER -->
+                <section class="panel stack-md" aria-labelledby="chk-sec-e">
+                    <h2 id="chk-sec-e"><span class="checkout-sec-num">E</span> Place Order</h2>
+
+                    <div class="form-field">
+                        <label class="form-label" for="chk-notes">Order / Delivery Notes (Optional)</label>
+                        <textarea id="chk-notes" name="order_notes" rows="2" class="form-textarea" placeholder="Floor access instructions, loading dock hours, or assembly preference..."></textarea>
+                    </div>
+
+                    <label class="form-check">
+                        <input type="checkbox" name="accept_checkout_terms" value="1" required>
+                        <span>
+                            I agree to LND Chairs
+                            <a href="./terms.html" target="_blank" rel="noopener noreferrer" class="text-link">Terms &amp; Conditions</a>
+                            and Tamil Nadu delivery policy.
+                        </span>
+                    </label>
+
+                    <div data-checkout-final-feedback aria-live="polite"></div>
+
+                    <button
+                        type="submit"
+                        class="btn btn--primary btn--lg btn--block"
+                        data-checkout-submit-btn
+                                            >
+                        <svg class="lucide-icon lucide-lock" data-lucide="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>                        <span>Confirm &amp; Place Order</span>
+                    </button>
+
+                    <a href="./cart.html" class="btn btn--outline btn--block is-hidden" data-return-to-cart-btn>
+                        <svg class="lucide-icon lucide-arrow-left" data-lucide="arrow-left" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>                        <span>Return to Cart to Resolve Payment Conflict</span>
+                    </a>
+                </section>
+            </aside>
+        </form>
+    </div>
+
+    <script id="lnd-checkout-config" type="application/json">{"is_logged_in":false,"single_page":true,"quote_url":"/api/checkout/quote","cart_url":"./cart.html","address_update_base":"/account/addresses","shipping_methods":[{"id":"standard_tn","label":"Standard Tamil Nadu Delivery","eta":"3–6 business days across Tamil Nadu","fee":350,"free_above":10000},{"id":"express_chennai","label":"Express Chennai Metro Dispatch","eta":"24–48 hours within Chennai & suburbs","fee":550,"free_above":null},{"id":"madhavaram_pickup","label":"Warehouse Self-Pickup (Madhavaram, Chennai)","eta":"Ready same/next business day at Plot No. 147","fee":0,"free_above":0}],"payment_options":{"razorpay":{"enabled":true,"label":"Pay Online via Razorpay","subtitle":"UPI (GPay, PhonePe), Credit/Debit Cards, Netbanking"},"cod":{"enabled":true,"label":"Cash on Delivery (COD)","subtitle":"Pay cash on delivery across eligible Tamil Nadu pincodes"}},"payment_eligibility":{"allowed_methods":["razorpay","cod"],"any_allowed":true,"recommended_method":"razorpay"},"profile":{"full_name":"","phone":"","email":"","company_name":"","gstin":""},"addresses":[]}</script>
+</section>
+    </main>
+
+    <div id="contact-chennai" data-global-storefront-footer></div>
+
+    <div data-global-storefront-overlays></div>
+
+    
+
+    <script type="module" src="./assets/js/components/ui.js"></script>
+    <script type="module" src="./assets/js/components/storefront.js"></script>
+</body>
+</html>

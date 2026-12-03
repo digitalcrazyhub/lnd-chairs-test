@@ -1,0 +1,88 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Canonical production domain
+RewriteCond %{HTTP_HOST} ^www\.lndchairs\.com$ [NC]
+RewriteRule ^ https://lndchairs.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^lndchairs\.com$ [NC]
+RewriteRule ^ https://lndchairs.com%{REQUEST_URI} [R=301,L]
+
+# Trailing slashes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} /(.+)/$
+RewriteRule ^ %1 [R=301,L]
+
+# Private backend, environment, database and configuration files
+RewriteRule ^backend(?:/|$) - [R=404,L]
+RewriteRule (^|/)\.env($|/) - [R=404,L]
+RewriteRule ^.*\.(sql|sql\.gz|dump|bak)$ - [R=404,L]
+
+# JSON API and sitemap endpoints
+RewriteRule ^api(?:/.*)?$ backend/public/index.php [END]
+RewriteRule ^sitemap\.xml$ backend/public/sitemap.php [END]
+
+# Preserve real files and directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Public clean routes
+RewriteRule ^$ index.html [END]
+RewriteRule ^chairs/?$ chairs.html [END]
+RewriteRule ^chairs/([^/]+)/([^/]+)/?$ chairs.html?category=$1&sub=$2 [QSA,END]
+RewriteRule ^chairs/([^/]+)/?$ chairs.html?category=$1 [QSA,END]
+RewriteRule ^product/([^/]+)/?$ product-detail.html?slug=$1 [QSA,END]
+RewriteRule ^wholesale/?$ wholesale.html [END]
+RewriteRule ^about/?$ about.html [END]
+RewriteRule ^contact/?$ contact.html [END]
+RewriteRule ^cart/?$ cart.html [END]
+RewriteRule ^checkout/?$ checkout.html [END]
+RewriteRule ^wishlist/?$ wishlist.html [END]
+RewriteRule ^login/?$ login.html [END]
+RewriteRule ^register/?$ register.html [END]
+RewriteRule ^forgot-password/?$ forgot-password.html [END]
+RewriteRule ^reset-password/?$ reset-password.html [END]
+RewriteRule ^track-order/?$ track-order.html [END]
+RewriteRule ^shipping-policy/?$ shipping-policy.html [END]
+RewriteRule ^return-policy/?$ return-policy.html [END]
+RewriteRule ^privacy-policy/?$ privacy-policy.html [END]
+RewriteRule ^terms(?:-and-conditions)?/?$ terms.html [END]
+RewriteRule ^faq/?$ faq.html [END]
+RewriteRule ^invoice/?$ invoice.html [END]
+RewriteRule ^order-confirmation/?$ order-confirmation.html [END]
+
+# Account routes
+RewriteRule ^account/?$ account/dashboard.html [END]
+RewriteRule ^account/dashboard/?$ account/dashboard.html [END]
+RewriteRule ^account/profile/?$ account/profile.html [END]
+RewriteRule ^account/addresses/?$ account/addresses.html [END]
+RewriteRule ^account/orders/?$ account/orders.html [END]
+RewriteRule ^account/orders/([^/]+)/?$ account/order-detail.html?order=$1 [QSA,END]
+RewriteRule ^account/quotations/?$ account/quotations.html [END]
+RewriteRule ^account/quotations/([^/]+)/?$ account/quotation-detail.html?quote=$1 [QSA,END]
+RewriteRule ^account/track-order/?$ account/track-order.html [END]
+
+# Admin routes
+RewriteRule ^admin/?$ admin/dashboard.html [END]
+RewriteRule ^admin/login/?$ admin/login.html [END]
+RewriteRule ^admin/dashboard/?$ admin/dashboard.html [END]
+RewriteRule ^admin/products/?$ admin/products.html [END]
+RewriteRule ^admin/products/create/?$ admin/product-form.html [END]
+RewriteRule ^admin/products/([^/]+)/edit/?$ admin/product-form.html?id=$1 [QSA,END]
+RewriteRule ^admin/orders/?$ admin/orders.html [END]
+RewriteRule ^admin/orders/([^/]+)/?$ admin/order-detail.html?order=$1 [QSA,END]
+RewriteRule ^admin/customers/?$ admin/customers.html [END]
+RewriteRule ^admin/categories/?$ admin/categories.html [END]
+RewriteRule ^admin/inventory/?$ admin/inventory.html [END]
+RewriteRule ^admin/reports/?$ admin/reports.html [END]
+RewriteRule ^admin/settings/?$ admin/settings.html [END]
+
+# Existing HTML compatibility
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} \.html($|\?)
+RewriteRule ^(.*)$ $1 [END]
+
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html

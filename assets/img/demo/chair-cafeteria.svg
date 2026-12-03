@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Cafeteria and Dining Chair">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <ellipse cx="200" cy="364" rx="76" ry="10" fill="#061A3A" opacity="0.1"/>
+  <path d="M138 110c0-20 18-32 62-32s62 12 62 32l-10 118H148l-10-118z" fill="#008000"/>
+  <rect x="136" y="220" width="128" height="24" rx="12" fill="#006600"/>
+  <path d="M152 244l-22 114M248 244l22 114M172 244l-8 102M228 244l8 102" stroke="#061A3A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M144 294h112" stroke="#687385" stroke-width="5" stroke-linecap="round"/>
+</svg>

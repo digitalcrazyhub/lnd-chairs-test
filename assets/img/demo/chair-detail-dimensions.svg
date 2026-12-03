@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Ergonomic Dimensions Diagram">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <rect x="116" y="72" width="168" height="226" rx="14" fill="#FFFFFF" stroke="#061A3A" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M84 72v278M76 72h16M76 350h16" stroke="#1010B8" stroke-width="2.5"/>
+  <text x="64" y="216" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#1010B8" transform="rotate(-90 64 216)">HEIGHT: 112–122 CM</text>
+  <path d="M116 372h168M116 364v16M284 364v16" stroke="#008000" stroke-width="2.5"/>
+  <text x="200" y="392" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#008000">SEAT WIDTH: 51 CM</text>
+  <rect x="148" y="106" width="104" height="96" rx="12" fill="#EDF1F7" stroke="#061A3A" stroke-width="3"/>
+  <rect x="142" y="216" width="116" height="24" rx="8" fill="#061A3A"/>
+  <path d="M200 240v72M148 338l52-26 52 26" stroke="#687385" stroke-width="6" stroke-linecap="round"/>
+  <rect x="28" y="28" width="152" height="28" rx="14" fill="#FFFFFF" stroke="#E2E6ED"/>
+  <text x="104" y="46" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#061A3A">DIMENSIONS &amp; FIT</text>
+</svg>

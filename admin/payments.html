@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-base" content="..">
+    <title>Payments &amp; Transactions — LND Chairs Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global-admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell" data-admin-shell>
+        <div data-global-admin-sidebar></div>
+
+        <div class="admin-main">
+            <div data-global-admin-topbar></div>
+
+            <main class="admin-content" id="admin-main-content">
+                                    <div class="admin-mobile-crumbs">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="../admin/dashboard.html" class="breadcrumb__link">Admin</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Payments &amp; Transactions</span>
+                            </li>
+            </ol>
+</nav>
+                    </div>
+                
+                <div class="admin-page-head">
+    <div class="admin-page-head__copy">
+        <h1 class="heading-editorial">Payments &amp; Transactions</h1>
+                    <p class="text-muted">Monitor Razorpay online captures, webhook signatures, and COD settlements.</p>
+            </div>
+            <div class="admin-page-head__actions"><a href="../admin/orders.html" class="btn btn--primary btn--sm">View Orders Queue</a></div>
+    </div>
+
+<div data-admin-form-feedback aria-live="polite">
+        </div>
+
+<div class="panel stack-md">
+    <div class="admin-filter-bar">
+        <div class="admin-filter-bar__controls">
+            <div class="admin-search-wrap">
+                <span class="admin-search-wrap__icon" aria-hidden="true"><svg class="lucide-icon lucide-search" data-lucide="search" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <label for="res-tbl-search" class="sr-only">Filter rows</label>
+                <input id="res-tbl-search" type="search" class="form-input admin-search-wrap__input" placeholder="Search Payments &amp; Transactions..." data-admin-table-filter>
+            </div>
+                    </div>
+        <div class="admin-filter-bar__meta">
+            <span class="badge badge--navy">3 Records</span>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="data-table" data-admin-filterable-table>
+            <thead>
+                <tr>
+                                            <th>Transaction Ref</th>
+                                            <th>Order #</th>
+                                            <th>Gateway / Mode</th>
+                                            <th>Amount</th>
+                                            <th>Signature</th>
+                                            <th>Status</th>
+                                        <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            pay_Pz81kA901                                                                    </td>
+                                                                                                                            <td>
+                                                                            LND-2026-00108                                                                    </td>
+                                                                                                                            <td>
+                                                                            Razorpay UPI                                                                    </td>
+                                                                                                                            <td>
+                                                                            ₹19,270                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--blue">HMAC Verified</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Captured</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                                                                                                                                                        <a href="../admin/order-detail.html?order=LND-2026-00108" class="btn btn--outline btn--sm" >Order Detail</a>
+                                                                                                                                                        </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            pay_Pz79mQ214                                                                    </td>
+                                                                                                                            <td>
+                                                                            LND-2026-00107                                                                    </td>
+                                                                                                                            <td>
+                                                                            Razorpay Netbanking                                                                    </td>
+                                                                                                                            <td>
+                                                                            ₹1,61,250                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--blue">HMAC Verified</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Captured</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                                                                                                                                                        <a href="../admin/order-detail.html?order=LND-2026-00107" class="btn btn--outline btn--sm" >Order Detail</a>
+                                                                                                                                                        </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            cod_00094                                                                    </td>
+                                                                                                                            <td>
+                                                                            LND-2026-00094                                                                    </td>
+                                                                                                                            <td>
+                                                                            Cash on Delivery                                                                    </td>
+                                                                                                                            <td>
+                                                                            ₹14,750                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--navy">N/A</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Collected</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                                                                                                                                                        <a href="../admin/order-detail.html?order=LND-2026-00094" class="btn btn--outline btn--sm" >Order Detail</a>
+                                                                                                                                                        </div>
+                            </td>
+                        </tr>
+                                                </tbody>
+        </table>
+    </div>
+</div>
+
+
+            </main>
+        </div>
+    </div>
+
+    <div data-global-admin-chrome></div>
+
+    <script type="module" src="../assets/js/components/ui.js"></script>
+    <script type="module" src="../assets/js/admin/admin.js"></script>
+</body>
+</html>

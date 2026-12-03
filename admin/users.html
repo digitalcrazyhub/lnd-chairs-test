@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-base" content="..">
+    <title>Admin Users &amp; Permissions — LND Chairs Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global-admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell" data-admin-shell>
+        <div data-global-admin-sidebar></div>
+
+        <div class="admin-main">
+            <div data-global-admin-topbar></div>
+
+            <main class="admin-content" id="admin-main-content">
+                                    <div class="admin-mobile-crumbs">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="../admin/dashboard.html" class="breadcrumb__link">Admin</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Admin Users</span>
+                            </li>
+            </ol>
+</nav>
+                    </div>
+                
+                <div class="admin-page-head">
+    <div class="admin-page-head__copy">
+        <h1 class="heading-editorial">Admin Users &amp; Permissions</h1>
+                    <p class="text-muted">Manage staff accounts and enforce Role-Based Access Control across LND Chairs modules.</p>
+            </div>
+            <div class="admin-page-head__actions"><button type="button" class="btn btn--primary btn--sm" data-modal-open="invite-admin-modal"><svg class="lucide-icon lucide-plus" data-lucide="plus" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>Invite Staff Member</span></button></div>
+    </div>
+
+<div data-admin-form-feedback aria-live="polite">
+        </div>
+
+<section class="panel stack-md">
+    <div class="admin-card-head">
+        <h2>Active Admin Accounts</h2>
+        <span class="badge badge--navy">3 Staff</span>
+    </div>
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Last Login</th>
+                    <th>Status &amp; Access</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                        <tr>
+                        <td><strong>S. Durai</strong></td>
+                        <td>angenterprises17@gmail.com</td>
+                        <td><span class="badge badge--green">Super Admin</span>
+</td>
+                        <td class="text-muted">2026-12-01 09:15</td>
+                        <td>
+                            <form action="../admin/users/1/update.html" method="POST" class="admin-btn-group">
+                                                                <select name="role_slug" class="form-select" aria-label="Role for S. Durai">
+                                                                            <option value="super_admin" selected>Super Admin</option>
+                                                                            <option value="catalog_manager">Catalog Manager</option>
+                                                                            <option value="sales_ops">Sales &amp; Order Ops</option>
+                                                                    </select>
+                                <select name="status" class="form-select" aria-label="Status for S. Durai">
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="suspended">Suspended</option>
+                                </select>
+                                <button type="submit" class="btn btn--outline btn--sm">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                                                        <tr>
+                        <td><strong>Karthikeyan M.</strong></td>
+                        <td>catalog@indchairs.com</td>
+                        <td><span class="badge badge--navy">Catalog Manager</span>
+</td>
+                        <td class="text-muted">2026-11-30 16:40</td>
+                        <td>
+                            <form action="../admin/users/2/update.html" method="POST" class="admin-btn-group">
+                                                                <select name="role_slug" class="form-select" aria-label="Role for Karthikeyan M.">
+                                                                            <option value="super_admin">Super Admin</option>
+                                                                            <option value="catalog_manager" selected>Catalog Manager</option>
+                                                                            <option value="sales_ops">Sales &amp; Order Ops</option>
+                                                                    </select>
+                                <select name="status" class="form-select" aria-label="Status for Karthikeyan M.">
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="suspended">Suspended</option>
+                                </select>
+                                <button type="submit" class="btn btn--outline btn--sm">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                                                        <tr>
+                        <td><strong>Priya Dharshini</strong></td>
+                        <td>sales@indchairs.com</td>
+                        <td><span class="badge badge--blue">Sales &amp; Order Ops</span>
+</td>
+                        <td class="text-muted">2026-12-01 11:05</td>
+                        <td>
+                            <form action="../admin/users/3/update.html" method="POST" class="admin-btn-group">
+                                                                <select name="role_slug" class="form-select" aria-label="Role for Priya Dharshini">
+                                                                            <option value="super_admin">Super Admin</option>
+                                                                            <option value="catalog_manager">Catalog Manager</option>
+                                                                            <option value="sales_ops" selected>Sales &amp; Order Ops</option>
+                                                                    </select>
+                                <select name="status" class="form-select" aria-label="Status for Priya Dharshini">
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="suspended">Suspended</option>
+                                </select>
+                                <button type="submit" class="btn btn--outline btn--sm">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel stack-md">
+    <form action="../admin/roles/permissions.html" method="POST" class="stack-md">
+                <div class="admin-card-head">
+            <h2>Role Permission Matrix</h2>
+            <button type="submit" class="btn btn--navy btn--sm"><svg class="lucide-icon lucide-shield-check" data-lucide="shield-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> <span>Save Permission Matrix</span></button>
+        </div>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Permission / Module</th>
+                                                    <th>Super Admin</th>
+                                                    <th>Catalog Manager</th>
+                                                    <th>Sales &amp; Order Ops</th>
+                                            </tr>
+                </thead>
+                <tbody>
+                                                                    <tr>
+                            <td>
+                                <strong>Manage Products &amp; Catalog</strong>
+                                <div class="form-hint text-mono">products.manage</div>
+                            </td>
+                                                                                            <td>
+                                                                            <input type="checkbox" checked disabled aria-label="Super Admin permission products.manage">
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[catalog_manager][]"
+                                            value="products.manage"
+                                            checked                                            aria-label="Catalog Manager products.manage"
+                                        >
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[sales_ops][]"
+                                            value="products.manage"
+                                                                                        aria-label="Sales &amp; Order Ops products.manage"
+                                        >
+                                                                    </td>
+                                                    </tr>
+                                                                    <tr>
+                            <td>
+                                <strong>Bulk CSV Import</strong>
+                                <div class="form-hint text-mono">imports.run</div>
+                            </td>
+                                                                                            <td>
+                                                                            <input type="checkbox" checked disabled aria-label="Super Admin permission imports.run">
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[catalog_manager][]"
+                                            value="imports.run"
+                                            checked                                            aria-label="Catalog Manager imports.run"
+                                        >
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[sales_ops][]"
+                                            value="imports.run"
+                                                                                        aria-label="Sales &amp; Order Ops imports.run"
+                                        >
+                                                                    </td>
+                                                    </tr>
+                                                                    <tr>
+                            <td>
+                                <strong>Adjust Inventory</strong>
+                                <div class="form-hint text-mono">inventory.adjust</div>
+                            </td>
+                                                                                            <td>
+                                                                            <input type="checkbox" checked disabled aria-label="Super Admin permission inventory.adjust">
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[catalog_manager][]"
+                                            value="inventory.adjust"
+                                            checked                                            aria-label="Catalog Manager inventory.adjust"
+                                        >
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[sales_ops][]"
+                                            value="inventory.adjust"
+                                            checked                                            aria-label="Sales &amp; Order Ops inventory.adjust"
+                                        >
+                                                                    </td>
+                                                    </tr>
+                                                                    <tr>
+                            <td>
+                                <strong>Manage Orders &amp; Returns</strong>
+                                <div class="form-hint text-mono">orders.manage</div>
+                            </td>
+                                                                                            <td>
+                                                                            <input type="checkbox" checked disabled aria-label="Super Admin permission orders.manage">
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[catalog_manager][]"
+                                            value="orders.manage"
+                                                                                        aria-label="Catalog Manager orders.manage"
+                                        >
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[sales_ops][]"
+                                            value="orders.manage"
+                                            checked                                            aria-label="Sales &amp; Order Ops orders.manage"
+                                        >
+                                                                    </td>
+                                                    </tr>
+                                                                    <tr>
+                            <td>
+                                <strong>Manage Wholesale &amp; Quotes</strong>
+                                <div class="form-hint text-mono">quotes.manage</div>
+                            </td>
+                                                                                            <td>
+                                                                            <input type="checkbox" checked disabled aria-label="Super Admin permission quotes.manage">
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[catalog_manager][]"
+                                            value="quotes.manage"
+                                                                                        aria-label="Catalog Manager quotes.manage"
+                                        >
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[sales_ops][]"
+                                            value="quotes.manage"
+                                            checked                                            aria-label="Sales &amp; Order Ops quotes.manage"
+                                        >
+                                                                    </td>
+                                                    </tr>
+                                                                    <tr>
+                            <td>
+                                <strong>Manage Website Settings</strong>
+                                <div class="form-hint text-mono">settings.manage</div>
+                            </td>
+                                                                                            <td>
+                                                                            <input type="checkbox" checked disabled aria-label="Super Admin permission settings.manage">
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[catalog_manager][]"
+                                            value="settings.manage"
+                                                                                        aria-label="Catalog Manager settings.manage"
+                                        >
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[sales_ops][]"
+                                            value="settings.manage"
+                                                                                        aria-label="Sales &amp; Order Ops settings.manage"
+                                        >
+                                                                    </td>
+                                                    </tr>
+                                                                    <tr>
+                            <td>
+                                <strong>Manage Admin Users &amp; Roles</strong>
+                                <div class="form-hint text-mono">users.manage</div>
+                            </td>
+                                                                                            <td>
+                                                                            <input type="checkbox" checked disabled aria-label="Super Admin permission users.manage">
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[catalog_manager][]"
+                                            value="users.manage"
+                                                                                        aria-label="Catalog Manager users.manage"
+                                        >
+                                                                    </td>
+                                                                                            <td>
+                                                                            <input
+                                            type="checkbox"
+                                            name="matrix[sales_ops][]"
+                                            value="users.manage"
+                                                                                        aria-label="Sales &amp; Order Ops users.manage"
+                                        >
+                                                                    </td>
+                                                    </tr>
+                                    </tbody>
+            </table>
+        </div>
+    </form>
+</section>
+
+<div class="modal-backdrop" id="invite-admin-modal" role="dialog" aria-modal="true" aria-labelledby="invite-admin-modal-title" aria-hidden="true">
+    <div class="modal">
+        <div class="modal__header">
+            <h3 class="modal__title" id="invite-admin-modal-title">Add Admin Staff User</h3>
+            <button type="button" class="btn btn--ghost btn--icon" data-modal-close aria-label="Close dialog"><svg class="lucide-icon lucide-x" data-lucide="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="modal__body">
+            
+        <form action="../admin/users.html" method="POST" class="stack-sm">
+            <div data-admin-modal-feedback aria-live="polite"></div>
+            
+            <div class="form-field">
+                <label class="form-label" for="adm-u-name">Staff Name</label>
+                <input id="adm-u-name" name="full_name" type="text" class="form-input" placeholder="Full name" minlength="2" required>
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="adm-u-email">Work Email</label>
+                <input id="adm-u-email" name="email" type="email" class="form-input" placeholder="staff@indchairs.com" required>
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="adm-u-pass">Initial Password</label>
+                <div class="auth-input-wrap auth-input-wrap--pw">
+                    <span class="auth-input-wrap__icon" aria-hidden="true"><svg class="lucide-icon lucide-lock" data-lucide="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                    <input id="adm-u-pass" name="password" type="password" class="form-input" value="LndStaff#2026!" minlength="8" autocomplete="new-password" required>
+                    <button type="button" class="auth-pw-toggle" data-password-toggle="adm-u-pass" aria-label="Show password" aria-pressed="false"><svg class="lucide-icon lucide-eye" data-lucide="eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="adm-u-role">Assigned Role</label>
+                <div class="select-wrap">
+                    <select id="adm-u-role" name="role_slug" class="form-select">
+                        <option value="catalog_manager">Catalog Manager</option>
+                        <option value="sales_ops">Sales &amp; Order Ops</option>
+                        <option value="super_admin">Super Admin</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Create Staff Account</button>
+        </form>
+            </div>
+            </div>
+</div>
+            </main>
+        </div>
+    </div>
+
+    <div data-global-admin-chrome></div>
+
+    <script type="module" src="../assets/js/components/ui.js"></script>
+    <script type="module" src="../assets/js/admin/admin.js"></script>
+</body>
+</html>

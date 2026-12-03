@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Chair Side Profile and Tilt Mechanism">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <ellipse cx="200" cy="368" rx="88" ry="11" fill="#061A3A" opacity="0.1"/>
+  <path d="M134 54c18 0 28 18 32 72l8 96h98c12 0 20 8 20 20v16H148l-20-180c-2-14 0-24 6-24z" fill="#061A3A"/>
+  <path d="M150 166h86v18h-74v38h-12z" fill="#171C26"/>
+  <path d="M154 106c14 14 18 42 14 70" fill="none" stroke="#008000" stroke-width="7" stroke-linecap="round"/>
+  <rect x="196" y="258" width="20" height="64" fill="#687385"/>
+  <path d="M206 318l-76 36h18l58-24 58 24h18l-76-36z" fill="#061A3A"/>
+  <circle cx="130" cy="360" r="8" fill="#171C26"/>
+  <circle cx="206" cy="364" r="8" fill="#171C26"/>
+  <circle cx="282" cy="360" r="8" fill="#171C26"/>
+  <rect x="28" y="28" width="134" height="28" rx="14" fill="#FFFFFF" stroke="#E2E6ED"/>
+  <text x="95" y="46" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#061A3A">SIDE TILT PROFILE</text>
+</svg>

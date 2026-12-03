@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-base" content="..">
+    <title>Attributes — LND Chairs Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global-admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell" data-admin-shell>
+        <div data-global-admin-sidebar></div>
+
+        <div class="admin-main">
+            <div data-global-admin-topbar></div>
+
+            <main class="admin-content" id="admin-main-content">
+                                    <div class="admin-mobile-crumbs">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="../admin/dashboard.html" class="breadcrumb__link">Admin</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Attributes</span>
+                            </li>
+            </ol>
+</nav>
+                    </div>
+                
+                <div class="admin-page-head">
+    <div class="admin-page-head__copy">
+        <h1 class="heading-editorial">Attributes</h1>
+                    <p class="text-muted">Configurable filter &amp; variation attributes (Colour, Material, Base, Armrest).</p>
+            </div>
+            <div class="admin-page-head__actions"><button type="button" class="btn btn--primary btn--sm" data-modal-open="admin-resource-modal" data-resource-reset="1"><svg class="lucide-icon lucide-plus" data-lucide="plus" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>Add Attribute</span></button></div>
+    </div>
+
+<div data-admin-form-feedback aria-live="polite">
+        </div>
+
+<div class="panel stack-md">
+    <div class="admin-filter-bar">
+        <div class="admin-filter-bar__controls">
+            <div class="admin-search-wrap">
+                <span class="admin-search-wrap__icon" aria-hidden="true"><svg class="lucide-icon lucide-search" data-lucide="search" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <label for="res-tbl-search" class="sr-only">Filter rows</label>
+                <input id="res-tbl-search" type="search" class="form-input admin-search-wrap__input" placeholder="Search Attributes..." data-admin-table-filter>
+            </div>
+                    </div>
+        <div class="admin-filter-bar__meta">
+            <span class="badge badge--navy">5 Records</span>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="data-table" data-admin-filterable-table>
+            <thead>
+                <tr>
+                                            <th>Attribute</th>
+                                            <th>Input Type</th>
+                                            <th>Sample Values</th>
+                                            <th>Filterable</th>
+                                            <th>Status</th>
+                                        <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            Colour                                                                    </td>
+                                                                                                                            <td>
+                                                                            Color Swatch                                                                    </td>
+                                                                                                                            <td>
+                                                                            Deep Navy, Jet Black, Forest Green, Slate Grey, White                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Yes</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Active</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                <button type="button" class="btn btn--outline btn--sm" data-modal-open="admin-resource-modal">Manage</button>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            Upholstery / Material                                                                    </td>
+                                                                                                                            <td>
+                                                                            Text Pill                                                                    </td>
+                                                                                                                            <td>
+                                                                            Breathable Mesh, PU Leatherette, Woven Fabric, Steel, Poly                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Yes</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Active</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                <button type="button" class="btn btn--outline btn--sm" data-modal-open="admin-resource-modal">Manage</button>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            Armrest Type                                                                    </td>
+                                                                                                                            <td>
+                                                                            Dropdown                                                                    </td>
+                                                                                                                            <td>
+                                                                            3D Adjustable, Fixed Loop, Chrome Padded, Armless                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Yes</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Active</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                <button type="button" class="btn btn--outline btn--sm" data-modal-open="admin-resource-modal">Manage</button>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            Base Finish                                                                    </td>
+                                                                                                                            <td>
+                                                                            Text Pill                                                                    </td>
+                                                                                                                            <td>
+                                                                            Chrome 5-Star, Nylon Base, Cantilever Sled, Hex Steel Beam                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Yes</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Active</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                <button type="button" class="btn btn--outline btn--sm" data-modal-open="admin-resource-modal">Manage</button>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                            <tr data-filter-row>
+                                                                                                                            <td>
+                                                                            Backrest Height                                                                    </td>
+                                                                                                                            <td>
+                                                                            Text Pill                                                                    </td>
+                                                                                                                            <td>
+                                                                            High-Back, Mid-Back, Low-Back                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Yes</span>
+                                                                    </td>
+                                                                                                                            <td>
+                                                                            <span class="badge badge--green">Active</span>
+                                                                    </td>
+                                                        <td>
+                                <div class="admin-btn-group">
+                                                                                                                <button type="button" class="btn btn--outline btn--sm" data-modal-open="admin-resource-modal">Manage</button>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                                </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="modal-backdrop" id="admin-resource-modal" role="dialog" aria-modal="true" aria-labelledby="admin-resource-modal-title" aria-hidden="true">
+    <div class="modal">
+        <div class="modal__header">
+            <h3 class="modal__title" id="admin-resource-modal-title">Attributes — Editor</h3>
+            <button type="button" class="btn btn--ghost btn--icon" data-modal-close aria-label="Close dialog"><svg class="lucide-icon lucide-x" data-lucide="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="modal__body">
+            <form class="stack-sm" data-admin-modal-form novalidate><div data-admin-modal-feedback aria-live="polite"></div><div class="form-field"><label class="form-label" for="res-f-0">Attribute Name</label><input id="res-f-0" type="text" class="form-input" placeholder="Enter Attribute Name..." required></div><div class="form-field"><label class="form-label" for="res-f-1">Display Type</label><input id="res-f-1" type="text" class="form-input" placeholder="Enter Display Type..." required></div><div class="form-field"><label class="form-label" for="res-f-2">Comma-Separated Values</label><input id="res-f-2" type="text" class="form-input" placeholder="Enter Comma-Separated Values..." required></div><button type="submit" class="btn btn--primary btn--block">Validate &amp; Save Preview</button></form>        </div>
+            </div>
+</div>
+            </main>
+        </div>
+    </div>
+
+    <div data-global-admin-chrome></div>
+
+    <script type="module" src="../assets/js/components/ui.js"></script>
+    <script type="module" src="../assets/js/admin/admin.js"></script>
+</body>
+</html>

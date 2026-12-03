@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Training Room Chair">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <ellipse cx="200" cy="364" rx="86" ry="10" fill="#061A3A" opacity="0.1"/>
+  <rect x="138" y="96" width="116" height="86" rx="14" fill="#061A3A"/>
+  <rect x="128" y="216" width="136" height="24" rx="10" fill="#1010B8"/>
+  <path d="M148 240v116M244 240v116M148 182v34M244 182v34" stroke="#687385" stroke-width="9" stroke-linecap="round"/>
+  <path d="M244 216h54v-34" fill="none" stroke="#687385" stroke-width="8" stroke-linecap="round"/>
+  <rect x="234" y="160" width="96" height="24" rx="6" fill="#171C26"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Gaming Office Chair">
+  <rect width="400" height="420" fill="#F5F6F8"/>
+  <ellipse cx="200" cy="368" rx="94" ry="12" fill="#061A3A" opacity="0.1"/>
+  <path d="M142 52c0-18 16-28 58-28s58 10 58 28l18 162H124l18-162z" fill="#171C26"/>
+  <path d="M164 52h72l12 162h-96l12-162z" fill="#061A3A"/>
+  <path d="M164 52l-12 162M236 52l12 162" stroke="#ED101B" stroke-width="6" stroke-linecap="round"/>
+  <rect x="166" y="64" width="68" height="24" rx="10" fill="#ED101B" opacity="0.9"/>
+  <rect x="122" y="218" width="156" height="30" rx="10" fill="#171C26"/>
+  <rect x="108" y="170" width="22" height="58" rx="6" fill="#061A3A"/>
+  <rect x="270" y="170" width="22" height="58" rx="6" fill="#061A3A"/>
+  <rect x="190" y="248" width="20" height="72" fill="#687385"/>
+  <path d="M200 318l-84 36h18l66-24 66 24h18l-84-36z" fill="#171C26"/>
+  <circle cx="122" cy="360" r="9" fill="#ED101B"/>
+  <circle cx="200" cy="366" r="9" fill="#ED101B"/>
+  <circle cx="278" cy="360" r="9" fill="#ED101B"/>
+</svg>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-base" content="..">
+    <title>Website Settings — LND Chairs Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/img/brand/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global-admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell" data-admin-shell>
+        <div data-global-admin-sidebar></div>
+
+        <div class="admin-main">
+            <div data-global-admin-topbar></div>
+
+            <main class="admin-content" id="admin-main-content">
+                                    <div class="admin-mobile-crumbs">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol class="breadcrumb__list">
+                                <li class="breadcrumb__item">
+                                                    <a href="../admin/dashboard.html" class="breadcrumb__link">Admin</a>
+                            </li>
+                                <li class="breadcrumb__item">
+                                    <svg class="lucide-icon lucide-chevron-right breadcrumb__sep" data-lucide="chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>                                                    <span class="breadcrumb__current" aria-current="page">Website Settings</span>
+                            </li>
+            </ol>
+</nav>
+                    </div>
+                
+                <div class="admin-page-head">
+    <div class="admin-page-head__copy">
+        <h1 class="heading-editorial">Website Settings</h1>
+                    <p class="text-muted">Configure business identity, GST calculation mode, wholesale visibility, Razorpay/COD, and WhatsApp routing.</p>
+            </div>
+    </div>
+
+<div data-admin-form-feedback aria-live="polite">
+        </div>
+
+<div class="panel stack-md" data-admin-tabs>
+    <div class="admin-tabs" role="tablist">
+        <button type="button" class="btn btn--outline btn--sm admin-tab-btn is-active" role="tab" data-tab-target="tab-business" aria-selected="true"><svg class="lucide-icon lucide-building-2" data-lucide="building-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg> <span>Business Identity</span></button>
+        <button type="button" class="btn btn--outline btn--sm admin-tab-btn" role="tab" data-tab-target="tab-gst" aria-selected="false"><svg class="lucide-icon lucide-percent" data-lucide="percent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg> <span>GST &amp; Pricing</span></button>
+        <button type="button" class="btn btn--outline btn--sm admin-tab-btn" role="tab" data-tab-target="tab-payment" aria-selected="false"><svg class="lucide-icon lucide-credit-card" data-lucide="credit-card" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> <span>Payments &amp; COD</span></button>
+        <button type="button" class="btn btn--outline btn--sm admin-tab-btn" role="tab" data-tab-target="tab-whatsapp" aria-selected="false"><svg class="lucide-icon lucide-message-circle" data-lucide="message-circle" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> <span>WhatsApp Routing</span></button>
+    </div>
+
+    <form action="../admin/settings.html" method="POST" class="stack-md" data-admin-settings-form novalidate>
+        
+        <!-- Tab 1: Business Identity -->
+        <div class="stack-sm" data-tab-panel="tab-business">
+            <div class="grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="set-brand">Brand Name</label>
+                    <input id="set-brand" name="brand_name" type="text" class="form-input" value="LND Chairs">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="set-biz">Legal Business Name</label>
+                    <input id="set-biz" name="business_name" type="text" class="form-input" value="ANG Enterprises">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-field">
+                    <label class="form-label" for="set-dir">Director</label>
+                    <input id="set-dir" name="director_name" type="text" class="form-input" value="S. Durai">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="set-email">Business Email</label>
+                    <input id="set-email" name="business_email" type="email" class="form-input" value="angenterprises17@gmail.com">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="set-domain">Domain</label>
+                    <input id="set-domain" type="text" class="form-input" value="indchairs.com" disabled>
+                </div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="set-addr">Showroom &amp; Dispatch Address</label>
+                <textarea id="set-addr" name="business_address" class="form-textarea" rows="2">Plot No. 147, Kanniyamman Nagar, Vadaperumbakkam, Madhavaram, Chennai - 600060.</textarea>
+            </div>
+        </div>
+
+        <!-- Tab 2: GST & Pricing -->
+        <div class="stack-sm is-hidden" data-tab-panel="tab-gst">
+            <div class="grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="set-gst-mode">Catalog GST Calculation Mode</label>
+                                        <div class="select-wrap">
+                        <select id="set-gst-mode" name="gst_mode" class="form-select">
+                            <option value="inclusive" selected>GST-Inclusive (Tax extracted from selling price)</option>
+                            <option value="exclusive">GST-Exclusive (Tax added on top at checkout)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="set-gstin">ANG Enterprises GSTIN</label>
+                    <input id="set-gstin" name="business_gstin" type="text" maxlength="15" class="form-input text-mono" value="33AAACA1234E1Z5" placeholder="Enter 15-character GSTIN">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="set-gst-rate">Default Chair GST Rate (%)</label>
+                    <input id="set-gst-rate" name="default_gst_rate" type="number" class="form-input" value="18">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="set-hsn">Default HSN Code</label>
+                    <input id="set-hsn" name="default_hsn_code" type="text" class="form-input text-mono" value="94013000">
+                </div>
+            </div>
+            <input type="hidden" name="show_public_wholesale_tiers" value="0">
+            <label class="form-check">
+                <input type="checkbox" name="show_public_wholesale_tiers" value="1"> Expose wholesale tier pricing publicly to non-B2B / retail visitors (leave unchecked to restrict B2B pricing exclusively to approved wholesale accounts)
+            </label>
+        </div>
+
+        <!-- Tab 3: Payments & COD -->
+        <div class="stack-sm is-hidden" data-tab-panel="tab-payment">
+            <input type="hidden" name="razorpay_enabled" value="0">
+            <label class="form-check">
+                <input type="checkbox" name="razorpay_enabled" value="1" checked> Enable Razorpay Online Gateway (UPI, Cards, Netbanking)
+            </label>
+            <div class="grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="set-rzp-key">Razorpay Key ID (.env backed)</label>
+                    <input id="set-rzp-key" type="text" class="form-input text-mono" placeholder="Managed in .env" disabled>
+                    <span class="form-hint">Secrets live in server .env outside web root.</span>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="set-cod-cap">Max Order Value for COD (₹)</label>
+                    <input id="set-cod-cap" name="cod_max_amount" type="number" class="form-input" value="25000">
+                </div>
+            </div>
+            <input type="hidden" name="cod_enabled" value="0">
+            <label class="form-check">
+                <input type="checkbox" name="cod_enabled" value="1" checked> Enable Cash on Delivery (COD) for eligible Tamil Nadu orders
+            </label>
+        </div>
+
+        <!-- Tab 4: WhatsApp Routing -->
+        <div class="stack-sm is-hidden" data-tab-panel="tab-whatsapp">
+            <div class="grid-2">
+                <div class="form-field">
+                    <label class="form-label" for="set-wa-1">Primary Retail WhatsApp</label>
+                    <input id="set-wa-1" name="whatsapp_primary" type="text" class="form-input" value="919940236353">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="set-wa-2">Secondary Wholesale Desk WhatsApp</label>
+                    <input id="set-wa-2" name="whatsapp_secondary" type="text" class="form-input" value="919840872183">
+                </div>
+            </div>
+            <input type="hidden" name="show_whatsapp_fab" value="0">
+            <label class="form-check">
+                <input type="checkbox" name="show_whatsapp_fab" value="1" checked> Show Floating Dual-Line WhatsApp Button on Storefront
+            </label>
+        </div>
+
+        <div>
+            <button type="submit" class="btn btn--primary"><svg class="lucide-icon lucide-check" data-lucide="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span>Save Settings</span></button>
+        </div>
+    </form>
+</div>
+            </main>
+        </div>
+    </div>
+
+    <div data-global-admin-chrome></div>
+
+    <script type="module" src="../assets/js/components/ui.js"></script>
+    <script type="module" src="../assets/js/admin/admin.js"></script>
+</body>
+</html>
